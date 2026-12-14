@@ -66,13 +66,19 @@ Base URL bisa diubah kapan saja dari aplikasi: **Pengaturan Server** â†’ ubah â†
 
 ### 3. Akun Demo
 
-Password untuk semua akun demo: `password`
+Password untuk semua akun demo: `password`, kecuali dua akun berikut:
+
+| Username | Password | Role | Cabang |
+|---|---|---|---|
+| admin.pusat | `pusat2026` | ADMIN_PUSAT | Kantor Pusat |
+| admin.a | `cabanga2026` | ADMIN_CABANG | Cabang A |
+
+Akun lain (password `password`):
 
 | Username | Role |
 |---|---|
-| admin.pusat | ADMIN_PUSAT |
 | koor | KOORDINATOR |
-| admin.a / admin.b | ADMIN_CABANG |
+| admin.b | ADMIN_CABANG |
 | marketing.a / marketing.b | MARKETING |
 | teller.a / teller.b | KARYAWAN |
 | pic.a / pic.b | PIC |

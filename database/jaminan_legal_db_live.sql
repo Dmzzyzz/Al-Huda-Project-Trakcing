@@ -42,7 +42,7 @@ CREATE TABLE `api_tokens` (
   UNIQUE KEY `uq_api_tokens_hash` (`token_hash`),
   KEY `ix_api_tokens_user_expiry` (`user_id`,`expires_at`),
   CONSTRAINT `fk_api_tokens_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=417 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=419 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -306,7 +306,9 @@ INSERT INTO `api_tokens` VALUES
 (413,22,'f5cf048c20d9e0ce450a50585af8970381f5e5fb4a8a06e1f89a2fc6c900b38a','2026-12-14 21:09:56',NULL,'2026-12-14 02:09:56'),
 (414,23,'d14af3b7f623a23d023920c850d48bd14baec21feb521bc1920e153b40a9ada4','2026-12-14 21:10:30',NULL,'2026-12-14 02:10:30'),
 (415,22,'26f20826e8c10c6b55f5762dc0ea0f81ccaa0c9e8aa75bf87045a6442bbdcd23','2026-12-14 21:12:23',NULL,'2026-12-14 02:12:23'),
-(416,26,'6f54b9803670f656bb9652c5d1c649faa286676ea81778cea912819bd24b8d67','2026-12-14 21:33:53',NULL,'2026-12-14 02:33:53');
+(416,26,'6f54b9803670f656bb9652c5d1c649faa286676ea81778cea912819bd24b8d67','2026-12-14 21:33:53',NULL,'2026-12-14 02:33:53'),
+(417,22,'8b340507c0c26405360191d351da989245183afeb35cc03f8c24c474fc93deaf','2026-12-14 22:16:21',NULL,'2026-12-14 03:16:21'),
+(418,24,'c64937b9507b4b21bcb132f30f3c9fe5498d97c8e9db67f51c06c12a3dd8e7a3','2026-12-14 22:16:21',NULL,'2026-12-14 03:16:21');
 /*!40000 ALTER TABLE `api_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -917,9 +919,9 @@ CREATE TABLE `users` (
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(22,'Admin Pusat','admin.pusat','admin.pusat@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_PUSAT',1,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
+(22,'Admin Pusat','admin.pusat','admin.pusat@example.invalid','$2y$10$K4AhJc9EQK/A2iC2kmLg/uAwlHoo2u7.PbxrR9G3gb1z.SNkPnQme','ADMIN_PUSAT',1,1,1,'2026-12-08 07:50:55','2026-12-14 03:15:38',NULL),
 (23,'Koordinator','koor','koor@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KOORDINATOR',NULL,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(24,'Admin Cabang A','admin.a','admin.a@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_CABANG',2,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
+(24,'Admin Cabang A','admin.a','admin.a@example.invalid','$2y$10$sAh9HPzSHBXyaMRXlE0qaOC0HvRY9n2ZbeQbgN2Ss5f4Oq5JU7qjO','ADMIN_CABANG',2,1,1,'2026-12-08 07:50:55','2026-12-14 03:15:38',NULL),
 (25,'Admin Cabang B','admin.b','admin.b@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_CABANG',3,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
 (26,'Marketing Cabang A','marketing.a','marketing.a@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','MARKETING',2,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
 (27,'Marketing Cabang B','marketing.b','marketing.b@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','MARKETING',3,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
@@ -953,4 +955,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-14 10:00:46
+-- Dump completed on 2026-12-14 10:17:18
