@@ -1,0 +1,82 @@
+USE jaminan_legal_db;
+
+ALTER TABLE cabang
+  ADD COLUMN telepon VARCHAR(30) NULL,
+  ADD COLUMN aktif TINYINT(1) NOT NULL DEFAULT 1;
+
+ALTER TABLE master_jenis_pengikatan
+  ADD COLUMN nama VARCHAR(100) NULL,
+  ADD COLUMN aktif TINYINT(1) NOT NULL DEFAULT 1;
+
+UPDATE master_jenis_pengikatan
+SET nama = nama_jenis;
+
+ALTER TABLE master_jenis_pengikatan
+  MODIFY COLUMN nama VARCHAR(100) NOT NULL;
+
+ALTER TABLE notaris
+  ADD COLUMN nama VARCHAR(150) NULL,
+  ADD COLUMN nama_kantor VARCHAR(150) NULL,
+  ADD COLUMN alamat TEXT NULL,
+  ADD COLUMN telepon VARCHAR(30) NULL,
+  ADD COLUMN email VARCHAR(190) NULL,
+  ADD COLUMN aktif TINYINT(1) NOT NULL DEFAULT 1;
+
+UPDATE notaris
+SET nama = nama_notaris;
+
+ALTER TABLE notaris
+  MODIFY COLUMN nama VARCHAR(150) NOT NULL,
+  MODIFY COLUMN nama_notaris VARCHAR(150) NULL;
+
+ALTER TABLE jaminan
+  ADD COLUMN checklist_fisik JSON NULL,
+  ADD COLUMN catatan TEXT NULL,
+  MODIFY COLUMN nominal_pby DECIMAL(18,2) NOT NULL DEFAULT 0,
+  MODIFY COLUMN status_dokumen VARCHAR(40) NOT NULL DEFAULT 'DITERIMA_CABANG',
+  MODIFY COLUMN tgl_cek_koor DATETIME NULL,
+  MODIFY COLUMN tgl_verifikasi DATETIME NULL,
+  MODIFY COLUMN tgl_masuk_brankas DATETIME NULL;
+
+ALTER TABLE ekspedisi_logs
+  ADD COLUMN ttd_pic_url VARCHAR(500) NULL,
+  ADD COLUMN catatan TEXT NULL,
+  ADD COLUMN created_by INT UNSIGNED NULL AFTER input_by;
+
+UPDATE ekspedisi_logs
+SET ttd_pic_url = ttd_pic,
+    created_by = input_by;
+
+ALTER TABLE ekspedisi_logs
+  MODIFY COLUMN asal_lokasi VARCHAR(120) NULL,
+  MODIFY COLUMN tujuan_lokasi VARCHAR(120) NULL,
+  MODIFY COLUMN nama_pic VARCHAR(120) NULL,
+  MODIFY COLUMN tgl_ekspedisi DATETIME NOT NULL,
+  MODIFY COLUMN status_pengiriman VARCHAR(30) NOT NULL DEFAULT 'MENUNGGU',
+  MODIFY COLUMN input_by INT UNSIGNED NULL,
+  MODIFY COLUMN created_by INT UNSIGNED NOT NULL;
+
+ALTER TABLE ekspedisi_logs
+  ADD CONSTRAINT fk_ekspedisi_creator FOREIGN KEY (created_by) REFERENCES users (id)
+    ON UPDATE CASCADE ON DELETE RESTRICT;
+
+ALTER TABLE pengikatan
+  ADD COLUMN created_by INT UNSIGNED NULL AFTER input_by;
+
+UPDATE pengikatan
+SET created_by = input_by;
+
+ALTER TABLE pengikatan
+  MODIFY COLUMN status_notaris VARCHAR(30) NOT NULL DEFAULT 'MENUNGGU',
+  MODIFY COLUMN status_cek_akta VARCHAR(30) NOT NULL DEFAULT 'MENUNGGU',
+  MODIFY COLUMN input_by INT UNSIGNED NULL,
+  MODIFY COLUMN created_by INT UNSIGNED NOT NULL;
+
+ALTER TABLE pengikatan
+  ADD CONSTRAINT fk_pengikatan_creator FOREIGN KEY (created_by) REFERENCES users (id)
+    ON UPDATE CASCADE ON DELETE RESTRICT;
+
+ALTER TABLE pembayaran_pengikatan
+  MODIFY COLUMN nominal_bayar DECIMAL(18,2) NOT NULL DEFAULT 0,
+  MODIFY COLUMN status_pembayaran VARCHAR(30) NOT NULL DEFAULT 'BELUM_BAYAR',
+  MODIFY COLUMN bukti_bayar_url VARCHAR(500) NULL;
