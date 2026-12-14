@@ -42,7 +42,7 @@ CREATE TABLE `api_tokens` (
   UNIQUE KEY `uq_api_tokens_hash` (`token_hash`),
   KEY `ix_api_tokens_user_expiry` (`user_id`,`expires_at`),
   CONSTRAINT `fk_api_tokens_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=419 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=423 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -308,7 +308,11 @@ INSERT INTO `api_tokens` VALUES
 (415,22,'26f20826e8c10c6b55f5762dc0ea0f81ccaa0c9e8aa75bf87045a6442bbdcd23','2026-12-14 21:12:23',NULL,'2026-12-14 02:12:23'),
 (416,26,'6f54b9803670f656bb9652c5d1c649faa286676ea81778cea912819bd24b8d67','2026-12-14 21:33:53',NULL,'2026-12-14 02:33:53'),
 (417,22,'8b340507c0c26405360191d351da989245183afeb35cc03f8c24c474fc93deaf','2026-12-14 22:16:21',NULL,'2026-12-14 03:16:21'),
-(418,24,'c64937b9507b4b21bcb132f30f3c9fe5498d97c8e9db67f51c06c12a3dd8e7a3','2026-12-14 22:16:21',NULL,'2026-12-14 03:16:21');
+(418,24,'c64937b9507b4b21bcb132f30f3c9fe5498d97c8e9db67f51c06c12a3dd8e7a3','2026-12-14 22:16:21',NULL,'2026-12-14 03:16:21'),
+(419,22,'dc4ccfeec404ff4e58384032e753c5287faf688257b300a3b72749d35c44f397','2026-12-14 22:26:38',NULL,'2026-12-14 03:26:38'),
+(420,24,'f685f512804c5fad24039ceffdf264e9f7346524beac1032a158a10656358057','2026-12-14 22:26:38',NULL,'2026-12-14 03:26:38'),
+(421,23,'867f9feeeb45cc7513c2976903249b2ca7acfe36af576d7bbf2ad616fb6c5a46','2026-12-14 22:26:38',NULL,'2026-12-14 03:26:38'),
+(422,32,'fa6286b7ad21ceeec39ee0e56ee6176317865d499231a9f1142450ca0891f76a','2026-12-14 22:26:38',NULL,'2026-12-14 03:26:38');
 /*!40000 ALTER TABLE `api_tokens` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -919,26 +923,26 @@ CREATE TABLE `users` (
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
 INSERT INTO `users` VALUES
-(22,'Admin Pusat','admin.pusat','admin.pusat@example.invalid','$2y$10$K4AhJc9EQK/A2iC2kmLg/uAwlHoo2u7.PbxrR9G3gb1z.SNkPnQme','ADMIN_PUSAT',1,1,1,'2026-12-08 07:50:55','2026-12-14 03:15:38',NULL),
-(23,'Koordinator','koor','koor@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KOORDINATOR',NULL,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(24,'Admin Cabang A','admin.a','admin.a@example.invalid','$2y$10$sAh9HPzSHBXyaMRXlE0qaOC0HvRY9n2ZbeQbgN2Ss5f4Oq5JU7qjO','ADMIN_CABANG',2,1,1,'2026-12-08 07:50:55','2026-12-14 03:15:38',NULL),
-(25,'Admin Cabang B','admin.b','admin.b@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_CABANG',3,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(26,'Marketing Cabang A','marketing.a','marketing.a@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','MARKETING',2,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(27,'Marketing Cabang B','marketing.b','marketing.b@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','MARKETING',3,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(28,'Teller Cabang A','teller.a','teller.a@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KARYAWAN',2,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(29,'Teller Cabang B','teller.b','teller.b@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KARYAWAN',3,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(30,'PIC Cabang A','pic.a','pic.a@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','PIC',2,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(31,'PIC Cabang B','pic.b','pic.b@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','PIC',3,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',NULL),
-(32,'Notaris','notaris','notaris@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','NOTARIS',1,1,1,'2026-12-08 07:50:55','2026-12-08 07:50:55',4),
-(33,'Marketing Demo Jaminan','pby.marketing','pby.marketing@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','MARKETING',NULL,1,1,'2026-12-08 17:03:34','2026-12-08 17:03:34',NULL),
-(34,'Karyawan Demo Jaminan','pby.karyawan','pby.karyawan@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KARYAWAN',NULL,1,1,'2026-12-08 17:03:34','2026-12-08 17:03:34',NULL),
-(35,'Admin Pusat Demo','demo.pusat','demo.pusat@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_PUSAT',1,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',NULL),
-(36,'Admin Cabang Bandung Demo','demo.cabang2','demo.cabang2@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_CABANG',2,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',NULL),
-(37,'Admin Cabang Surabaya Demo','demo.cabang3','demo.cabang3@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','ADMIN_CABANG',3,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',NULL),
-(38,'Karyawan Bandung Demo','demo.karyawan','demo.karyawan@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KARYAWAN',2,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',NULL),
-(39,'Marketing Bandung Demo','demo.marketing','demo.marketing@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','MARKETING',2,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',NULL),
-(40,'Koordinator Demo','demo.koor','demo.koor@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','KOORDINATOR',1,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',NULL),
-(42,'Notaris Demo Jakarta','demo.notaris','demo.notaris@example.invalid','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','NOTARIS',1,1,1,'2026-12-09 07:22:32','2026-12-09 07:22:32',4);
+(22,'Admin Pusat','admin.pusat','admin.pusat@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','ADMIN_PUSAT',1,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(23,'Koordinator','koor','koor@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','KOORDINATOR',NULL,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(24,'Admin Cabang A','admin.a','admin.a@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','ADMIN_CABANG',2,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(25,'Admin Cabang B','admin.b','admin.b@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','ADMIN_CABANG',3,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(26,'Marketing Cabang A','marketing.a','marketing.a@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','MARKETING',2,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(27,'Marketing Cabang B','marketing.b','marketing.b@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','MARKETING',3,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(28,'Teller Cabang A','teller.a','teller.a@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','KARYAWAN',2,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(29,'Teller Cabang B','teller.b','teller.b@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','KARYAWAN',3,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(30,'PIC Cabang A','pic.a','pic.a@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','PIC',2,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(31,'PIC Cabang B','pic.b','pic.b@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','PIC',3,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',NULL),
+(32,'Notaris','notaris','notaris@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','NOTARIS',1,1,1,'2026-12-08 07:50:55','2026-12-14 03:26:23',4),
+(33,'Marketing Demo Jaminan','pby.marketing','pby.marketing@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','MARKETING',NULL,1,1,'2026-12-08 17:03:34','2026-12-14 03:26:23',NULL),
+(34,'Karyawan Demo Jaminan','pby.karyawan','pby.karyawan@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','KARYAWAN',NULL,1,1,'2026-12-08 17:03:34','2026-12-14 03:26:23',NULL),
+(35,'Admin Pusat Demo','demo.pusat','demo.pusat@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','ADMIN_PUSAT',1,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',NULL),
+(36,'Admin Cabang Bandung Demo','demo.cabang2','demo.cabang2@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','ADMIN_CABANG',2,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',NULL),
+(37,'Admin Cabang Surabaya Demo','demo.cabang3','demo.cabang3@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','ADMIN_CABANG',3,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',NULL),
+(38,'Karyawan Bandung Demo','demo.karyawan','demo.karyawan@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','KARYAWAN',2,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',NULL),
+(39,'Marketing Bandung Demo','demo.marketing','demo.marketing@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','MARKETING',2,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',NULL),
+(40,'Koordinator Demo','demo.koor','demo.koor@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','KOORDINATOR',1,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',NULL),
+(42,'Notaris Demo Jakarta','demo.notaris','demo.notaris@example.invalid','$2y$10$8Krdp0RFFyNTWlPuaSa64e3/MlghrW5axlGBILzqotApROjhqgYNi','NOTARIS',1,1,1,'2026-12-09 07:22:32','2026-12-14 03:26:23',4);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -955,4 +959,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-14 10:17:18
+-- Dump completed on 2026-12-14 10:27:20
